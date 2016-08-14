@@ -1,1 +1,1 @@
-Pants Wiki
+* [Debugging Tips](https://github.com/pantsbuild/pants/wiki/Debugging-Tips)
