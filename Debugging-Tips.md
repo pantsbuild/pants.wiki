@@ -1,1 +1,1 @@
-Debugging Tips Parent
+* [tracemalloc for python 2.7](https://github.com/pantsbuild/pants/wiki/Debugging-Tips:-tracemalloc-for-python-2.7)
