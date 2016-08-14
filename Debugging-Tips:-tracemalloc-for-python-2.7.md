@@ -160,7 +160,7 @@ def begin_dumping_mem_stats():
   MemStatsDumper().start()
 ```
 
-5) which will produce a periodic report to stdout like:
+5) then, run `PY=/opt/pytracemalloc/bin/python2.7 ./pants ...` to execute pants with the tracemalloc-capable interpreter. if using the snippit above, this will produce a periodic report to stdout like:
 
 ```
 ==========================================
