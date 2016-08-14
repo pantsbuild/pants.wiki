@@ -154,7 +154,7 @@ def begin_dumping_mem_stats():
         size = sum(stat.size for stat in other)
         print('{} other: {} KB'.format(len(other), size / 1024))
       total = sum(stat.size for stat in top_stats)
-      print('total allocated size: {} KB'.format(total))
+      print('total allocated size: {} KB'.format(total / 1024))
       print('==========================================')
 
   MemStatsDumper().start()
