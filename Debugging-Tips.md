@@ -1,1 +1,2 @@
+* [Debugging Tips: multi-threaded profiling with yappi](https://github.com/pantsbuild/pants/wiki/Debugging-Tips:-multi-threaded-profiling-with-yappi)
 * [Debugging Tips: tracemalloc for python 2.7](https://github.com/pantsbuild/pants/wiki/Debugging-Tips:-tracemalloc-for-python-2.7)
