@@ -2,7 +2,7 @@ tracemalloc is a memory allocation tracer that allows you to correlate memory al
 
 1) `git clone https://github.com/haypo/pytracemalloc`
 
-2) fetch and run this script to build a tracemalloc-capable 2.7.10 interpreter on OSX (be sure to adjust `$PYTRACEMALLOC_ROOT` accordingly): https://raw.githubusercontent.com/kwlzn/python-build/bb5c9df6d2d9bdaa7c7484f8c8ca4aac5fbfddb3/build_tracemalloc_python2.7.10_osx_10.11.sh
+2) fetch and run [this script](https://raw.githubusercontent.com/kwlzn/python-build/bb5c9df6d2d9bdaa7c7484f8c8ca4aac5fbfddb3/build_tracemalloc_python2.7.10_osx_10.11.sh) to build a tracemalloc-capable 2.7.10 interpreter on OSX (be sure to adjust `$PYTRACEMALLOC_ROOT` accordingly)
 
 3) once that's built, unzip the produced tarball into `/opt/pytracemalloc` (or a path of your choosing - just be sure to edit the code snippit below accordingly).
 
