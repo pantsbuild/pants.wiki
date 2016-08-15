@@ -1,3 +1,6 @@
+currently, `PANTS_PROFILE` is limited to profiling of the main thread only. in order to profile multi-threaded operations, you'll need to use a profiler that is multithread capable. the best I've found for this is (`yappi`)[https://github.com/sumerc/yappi] (Yet Another Python Profiler).
+
+
 1) add `yappi` to 3rdparty/python/requirements.txt in your working copy to pull this into the available deps in the pants venv.
 
 2) drop the following snippit into your code:
