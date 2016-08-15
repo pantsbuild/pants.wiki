@@ -1,2 +1,2 @@
-* Development
-** [Debugging Tips](https://github.com/pantsbuild/pants/wiki/Debugging-Tips)
+# Development
+* [Debugging Tips](https://github.com/pantsbuild/pants/wiki/Debugging-Tips)
