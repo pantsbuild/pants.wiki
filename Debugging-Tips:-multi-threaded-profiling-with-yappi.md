@@ -44,3 +44,5 @@ def init_yappi():
 ```
 
 3) call `init_yappi()` in `pants_exe.py` or wherever makes sense.
+
+4) load whichever of the profile formats you prefer in your visualizer/reporting tool of choice.
