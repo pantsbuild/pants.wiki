@@ -114,17 +114,21 @@ echo "wrote ${DIST_NAME}.tgz"
 4) then you can inject the following code snippit into the bit of code you want to monitor:
 
 ```
+
 def begin_dumping_mem_stats():
+  print('executable is {}'.format(sys.executable))
   sys.path.append('/opt/pytracemalloc/lib/python2.7/site-packages')
   import tracemalloc
   import time
 
   class MemStatsDumper(threading.Thread):
-    def __init__(self, frames=1, period=30):
+    def __init__(self, frames=12, period=30, limit=20, group_by='traceback'):
       super(MemStatsDumper, self).__init__()
       self.daemon = True
       self._frames = frames
       self._period = period
+      self._limit = limit
+      self._group_by = group_by
 
     def run(self):
       print('starting tracemalloc({}) @ {} intervals'.format(self._frames, self._period))
@@ -132,14 +136,12 @@ def begin_dumping_mem_stats():
       self._run()
 
     def _run(self):
-      counter = 0
       while True:
-        counter += 1
-        snapshot = tracemalloc.take_snapshot()
-        self.display_top(snapshot)
+        self._display_top(self._group_by, self._limit)
         time.sleep(self._period)
 
-    def display_top(self, snapshot, group_by='lineno', limit=20):
+    def _display_top(self, group_by, limit):
+      snapshot = tracemalloc.take_snapshot()
       top_stats = snapshot.statistics(group_by)
       print('==========================================')
       print('top {} lines'.format(limit))
@@ -148,7 +150,9 @@ def begin_dumping_mem_stats():
         filename = os.sep.join(frame.filename.split(os.sep)[-2:])
         print('#{index}: {filename}:{lineno}: {size} KB'
               .format(index=index, filename=filename, lineno=frame.lineno, size=(stat.size / 1024)))
-
+        print('    Trace:')
+        for line in stat.traceback.format():
+          print('      {}'.format(line))
       other = top_stats[limit:]
       if other:
         size = sum(stat.size for stat in other)
