@@ -11,13 +11,13 @@ tracemalloc is a memory allocation tracer that allows you to correlate memory al
 ```
 
 def begin_dumping_mem_stats():
+  import os, sys, time, threading
   print('executable is {}'.format(sys.executable))
   sys.path.append('/opt/pytracemalloc/lib/python2.7/site-packages')
   import tracemalloc
-  import time
 
   class MemStatsDumper(threading.Thread):
-    def __init__(self, frames=12, period=30, limit=20, group_by='traceback'):
+    def __init__(self, frames=12, period=5, limit=20, group_by='traceback'):
       super(MemStatsDumper, self).__init__()
       self.daemon = True
       self._frames = frames
@@ -25,9 +25,11 @@ def begin_dumping_mem_stats():
       self._limit = limit
       self._group_by = group_by
 
-    def run(self):
+    def setup(self):
       print('starting tracemalloc({}) @ {} intervals'.format(self._frames, self._period))
       tracemalloc.start(self._frames)
+
+    def run(self):
       self._run()
 
     def _run(self):
@@ -56,7 +58,9 @@ def begin_dumping_mem_stats():
       print('total allocated size: {} KB'.format(total / 1024))
       print('==========================================')
 
-  MemStatsDumper().start()
+  m = MemStatsDumper()
+  m.setup()
+  m.start()
 ```
 
 5) run a `git clean -fdx` in the `pants` repo to erase the old venv (and any linkages to old python interpreters).
