@@ -6,6 +6,8 @@ currently, `PANTS_PROFILE` is limited to profiling of the main thread only. in o
 
 ```
 def init_yappi():
+  OUT_FILE = '/tmp/pants'
+
   import atexit
   import yappi
 
@@ -24,20 +26,20 @@ def init_yappi():
     stats = yappi.get_func_stats()
 
     for stat_type in ['pstat', 'callgrind', 'ystat']:
-      print('writing /tmp/pants.{}'.format(stat_type))
-      stats.save('/tmp/pants.{}'.format(stat_type), type=stat_type)
+      print('writing {}.{}'.format(OUT_FILE, stat_type))
+      stats.save('{}.{}'.format(OUT_FILE, stat_type), type=stat_type)
 
     print('\n[YAPPI FUNC_STATS]')
 
-    print('writing /tmp/pants.func_stats')
-    with open('/tmp/pants.func_stats', 'wb') as fh:
+    print('writing {}.func_stats'.format(OUT_FILE))
+    with open('{}.func_stats'.format(OUT_FILE), 'wb') as fh:
       stats.print_all(out=fh)
 
     print('\n[YAPPI THREAD_STATS]')
 
-    print('writing /tmp/pants.thread_stats')
+    print('writing {}.thread_stats'.format(OUT_FILE))
     tstats = yappi.get_thread_stats()
-    with open('/tmp/pants.thread_stats', 'wb') as fh:
+    with open('{}.thread_stats'.format(OUT_FILE), 'wb') as fh:
       tstats.print_all(out=fh)
 
     print('[YAPPI OUT]')
